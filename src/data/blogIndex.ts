@@ -28,6 +28,7 @@ export function isPublished(date: string, now = new Date()): boolean {
 }
 
 const ALL: BlogPost[] = [
+  { id: "malakhamb-artist-case-study", title: "Website Development Case Study in India – Malakhamb Artist", excerpt: "![Malakhamb Artist — website built by Govindani Infotech](https://gi-img-cdn.sujeet.workers.dev/Images/mallakham.webp)", category: "Case Study", tags: ["website development case study in India", "Malakhamb Artist", "Sports Heritage"], readTime: 5, date: "2026-12-03" },
   { id: "aashray-samiti-case-study", title: "NGO website development case study in India – Aashray Samiti", excerpt: "![Aashray Samiti — website built by Govindani…", category: "Case Study", tags: ["NGO website development case study in India", "Aashray Samiti", "NGO / Nonprofit"], readTime: 5, date: "2026-12-02" },
   { id: "mahaveer-eye-hospital-case-study", title: "Website Development Case Study in India – Mahaveer Eye Hospital", excerpt: "![Mahaveer Eye Hospital — website built by Govindani…", category: "Case Study", tags: ["website development case study in India", "Mahaveer Eye Hospital", "Healthcare", "Specialist Clinic"], readTime: 5, date: "2026-12-01" },
   { id: "aap-foundation-case-study", title: "NGO website development case study in India", excerpt: "![Aap Foundation — website built by Govindani…", category: "Case Study", tags: ["NGO website development case study in India", "Aap Foundation", "NGO / Nonprofit"], readTime: 6, date: "2026-11-30" },
