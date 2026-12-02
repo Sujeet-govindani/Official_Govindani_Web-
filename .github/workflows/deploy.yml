@@ -129,9 +129,34 @@ jobs:
       # also means removals must be done by hand.
       - name: Deploy
         run: |
-          rsync -rlz --partial --stats --exclude '.DS_Store' \
-            -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.HOSTINGER_PORT }} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            dist/ ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/var/www/govindaniit.com/public_html/
+          # The host rate-limits port 22. ufw's LIMIT rule rejects an IP that
+          # opens 6 connections within 30 seconds, and it rejects with
+          # icmp-port-unreachable, which ssh reports as "Connection refused".
+          # This job opens up to six in a few seconds: three ssh-keyscan
+          # attempts plus the three rsyncs below. So the deploy can trip the
+          # host's own limiter and die holding a perfectly good build.
+          #
+          # That is what killed run 46930177986 on 2026-12-02. The host's ufw
+          # log carries [UFW LIMIT BLOCK] for the runner's address at
+          # 17:10:36.872 UTC; rsync reported the refusal at 17:10:36.98.
+          #
+          # Backing off past the 30s window costs under a minute and saves the
+          # build. Loosening the firewall instead would trade a brute-force
+          # protection for a CI convenience; fail2ban guards auth failures, but
+          # nothing else guards connection floods.
+          for attempt in 1 2 3 4; do
+            if rsync -rlz --partial --stats --exclude '.DS_Store' \
+              -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.HOSTINGER_PORT }} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+              dist/ ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/var/www/govindaniit.com/public_html/; then
+              break
+            fi
+            if [ "$attempt" = 4 ]; then
+              echo "::error::rsync of dist/ failed after 4 attempts."
+              exit 1
+            fi
+            echo "rsync attempt $attempt failed; waiting 40s for the host's rate-limit window to clear"
+            sleep 40
+          done
 
       # The two blog trees are MIRRORED, unlike the rest of the site.
       #
@@ -154,10 +179,23 @@ jobs:
             echo "That looks like a broken build, and mirroring it would remove live articles."
             exit 1
           fi
+          # Same rate-limit backoff as the Deploy step above: these are the
+          # 5th and 6th connections of the job, so they are the likeliest to be
+          # rejected, and a half-mirrored blog is worse than a slow one.
           for dir in blog blog-data; do
-            rsync -rlz --delete --partial --exclude '.DS_Store' \
-              -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.HOSTINGER_PORT }} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-              "dist/$dir/" "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/var/www/govindaniit.com/public_html/$dir/"
+            for attempt in 1 2 3 4; do
+              if rsync -rlz --delete --partial --exclude '.DS_Store' \
+                -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.HOSTINGER_PORT }} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+                "dist/$dir/" "${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/var/www/govindaniit.com/public_html/$dir/"; then
+                break
+              fi
+              if [ "$attempt" = 4 ]; then
+                echo "::error::mirror of $dir failed after 4 attempts."
+                exit 1
+              fi
+              echo "mirror of $dir attempt $attempt failed; waiting 40s"
+              sleep 40
+            done
           done
 
       # Submit to IndexNow only here: after rsync, after the blog mirror, and
