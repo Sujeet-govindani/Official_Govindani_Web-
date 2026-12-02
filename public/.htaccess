@@ -79,20 +79,47 @@
   RewriteRule ^portfolio/EcommercePage/?$   /portfolio/ecommerce/   [R=301,L,NC]
   RewriteRule ^social-media/astrology/?$   /services/social-media/astrology/   [R=301,L,NC]
   RewriteRule ^social-media/ecommerce/?$   /services/social-media/ecommerce/   [R=301,L,NC]
-  RewriteRule ^services/Virtual-Tours/?$   /services/virtual-tours/   [R=301,L]
   RewriteRule ^AboutUs/about-company/?$   /about-us/about-company/   [R=301,L,NC]
   RewriteRule ^AboutUs/about-founder/?$   /about-us/about-founder/   [R=301,L,NC]
   RewriteRule ^social-media/plans/?$   /services/social-media/plans/   [R=301,L,NC]
-  RewriteRule ^portfolio/Business/?$   /portfolio/business/   [R=301,L]
   RewriteRule ^portfolio/careers/?$   /careers/   [R=301,L,NC]
   RewriteRule ^social-media/ngo/?$   /services/social-media/ngo/   [R=301,L,NC]
   RewriteRule ^lead-generation/?$   /services/lead-generation/   [R=301,L,NC]
   RewriteRule ^pages/Ecommerce/?$   /services/ecommerce/   [R=301,L,NC]
-  RewriteRule ^portfolio/NGO/?$   /portfolio/ngo/   [R=301,L]
-  RewriteRule ^Video-Section/?$   /video-section/   [R=301,L]
   RewriteRule ^social-media/?$   /services/social-media/   [R=301,L,NC]
-  RewriteRule ^Rcs/fallback/?$   /rcs/fallback/   [R=301,L]
   RewriteRule ^videography/?$   /services/videography/   [R=301,L,NC]
+
+  # ─── Case-only redirects: REMOVED, do not re-add without NC testing ───────
+  #
+  # Five rules used to live in this block, each sending an uppercase legacy
+  # path to its lowercase canonical form:
+  #
+  #   ^services/Virtual-Tours/?$ -> /services/virtual-tours/
+  #   ^portfolio/Business/?$     -> /portfolio/business/
+  #   ^portfolio/NGO/?$          -> /portfolio/ngo/
+  #   ^Video-Section/?$          -> /video-section/
+  #   ^Rcs/fallback/?$           -> /rcs/fallback/
+  #
+  # They were the only rules here written WITHOUT [NC], deliberately: a
+  # case-sensitive match is what stops a rule whose source and target differ
+  # only in case from matching its own output.
+  #
+  # This server matches case-insensitively anyway. Measured in production:
+  # /portfolio/Ngo/ also 301'd to /portfolio/ngo/, and "Ngo" is neither the
+  # pattern nor the target - so the pattern was matching any casing. Each of
+  # the five therefore matched the URL it had just redirected to, and all five
+  # pages served 301 -> themselves until the browser gave up with
+  # ERR_TOO_MANY_REDIRECTS. Four of them (/portfolio/ngo/, /portfolio/business/,
+  # /services/virtual-tours/, /rcs/fallback/) are in sitemap.xml, so Googlebot
+  # was being handed a redirect loop on pages we ask it to crawl.
+  #
+  # The uppercase variants now 404, which is correct: they were never canonical
+  # and carry negligible traffic. A RewriteCond guard is not a fix here - the
+  # cond would be matched case-insensitively too. If these redirects are ever
+  # wanted back, they have to be verified against production, because the
+  # engine's case behaviour is the thing that breaks them and it cannot be
+  # reproduced locally.
+
   RewriteRule ^ecommerce/?$   /services/ecommerce/   [R=301,L,NC]
   RewriteRule ^seo/?$   /services/seo/   [R=301,L,NC]
 
