@@ -28,6 +28,7 @@ export function isPublished(date: string, now = new Date()): boolean {
 }
 
 const ALL: BlogPost[] = [
+  { id: "blue-dart-500g-surface-2026", title: "What is Blue Dart 500g Surface and Why Does It Matter for Pune Buyers?", excerpt: "Blue Dart 500g surface is a heavyweight, coated paper sheet that weighs roughly 500 g per square meter and is used for high‑quality prints, signage, and…", category: "Web Development", tags: ["blue dart 500g surface"], readTime: 8, date: "2026-12-06" },
   { id: "aghor-shakti-peeth-case-study", title: "NGO website development case study in India – Aghor Shakti Peeth", excerpt: "![Aghor Shakti Peeth — website built by Govindani…", category: "Case Study", tags: ["NGO website development case study in India", "Aghor Shakti Peeth", "NGO / Nonprofit"], readTime: 6, date: "2026-12-04" },
   { id: "malakhamb-artist-case-study", title: "Website Development Case Study in India – Malakhamb Artist", excerpt: "![Malakhamb Artist — website built by Govindani Infotech](https://gi-img-cdn.sujeet.workers.dev/Images/mallakham.webp)", category: "Case Study", tags: ["website development case study in India", "Malakhamb Artist", "Sports Heritage"], readTime: 5, date: "2026-12-03" },
   { id: "aashray-samiti-case-study", title: "NGO website development case study in India – Aashray Samiti", excerpt: "![Aashray Samiti — website built by Govindani…", category: "Case Study", tags: ["NGO website development case study in India", "Aashray Samiti", "NGO / Nonprofit"], readTime: 5, date: "2026-12-02" },
