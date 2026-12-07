@@ -28,6 +28,7 @@ export function isPublished(date: string, now = new Date()): boolean {
 }
 
 const ALL: BlogPost[] = [
+  { id: "muktashop-case-study", title: "Ecommerce Website Development Case Study in India: MuktaShop", excerpt: "![MuktaShop — website built by Govindani…", category: "Case Study", tags: ["ecommerce website development case study in India", "MuktaShop", "E-Commerce", "Shopify", "Jewellery"], readTime: 5, date: "2026-12-08" },
   { id: "ajit-foundation-case-study", title: "NGO website development case study in India", excerpt: "![Ajit Foundation — website built by Govindani Infotech](https://gi-img-cdn.sujeet.workers.dev/Images/PortfolioSites/ajit-foundation.jpg)", category: "Case Study", tags: ["NGO website development case study in India", "Ajit Foundation", "NGO / Nonprofit"], readTime: 5, date: "2026-12-07" },
   { id: "ahilya-foundation-case-study", title: "NGO website development case study in India – Ahilya Foundation", excerpt: "![Ahilya Foundation — website built by Govindani…", category: "Case Study", tags: ["NGO website development case study in India", "Ahilya Foundation", "NGO / Nonprofit"], readTime: 5, date: "2026-12-06" },
   { id: "blue-dart-500g-surface-2026", title: "What is Blue Dart 500g Surface and Why Does It Matter for Pune Buyers?", excerpt: "Blue Dart 500g surface is a heavyweight, coated paper sheet that weighs roughly 500 g per square meter and is used for high‑quality prints, signage, and…", category: "Web Development", tags: ["blue dart 500g surface"], readTime: 8, date: "2026-12-06" },
