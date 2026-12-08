@@ -28,6 +28,7 @@ export function isPublished(date: string, now = new Date()): boolean {
 }
 
 const ALL: BlogPost[] = [
+  { id: "akhil-bharat-samiti-case-study", title: "NGO website development case study in India", excerpt: "![Akhil Bharat Samiti — website built by Govindani…", category: "Case Study", tags: ["NGO website development case study in India", "Akhil Bharat Samiti", "NGO / Nonprofit"], readTime: 5, date: "2026-12-09" },
   { id: "air-hub-in-raw-meaning-in-blue-dart-2026", title: "Air hub in RAW meaning in Blue Dart – a concise definition", excerpt: "Air hub in RAW meaning in Blue Dart is the logistics node where shipments are gathered, processed and dispatched for air transport under the “Ready for Air…", category: "Web Development", tags: ["air hub in raw meaning in blue dart"], readTime: 11, date: "2026-12-09" },
   { id: "muktashop-case-study", title: "Ecommerce Website Development Case Study in India: MuktaShop", excerpt: "![MuktaShop — website built by Govindani…", category: "Case Study", tags: ["ecommerce website development case study in India", "MuktaShop", "E-Commerce", "Shopify", "Jewellery"], readTime: 5, date: "2026-12-08" },
   { id: "ajit-foundation-case-study", title: "NGO website development case study in India", excerpt: "![Ajit Foundation — website built by Govindani Infotech](https://gi-img-cdn.sujeet.workers.dev/Images/PortfolioSites/ajit-foundation.jpg)", category: "Case Study", tags: ["NGO website development case study in India", "Ajit Foundation", "NGO / Nonprofit"], readTime: 5, date: "2026-12-07" },
