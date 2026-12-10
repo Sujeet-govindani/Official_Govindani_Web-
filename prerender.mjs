@@ -379,6 +379,24 @@ async function main() {
     headless: true,
   });
 
+
+// Every internal <a href> the app renders omits the trailing slash, but the
+// canonical URL has one, so nginx 301s each of them. On the homepage alone that
+// was 39 of 43 links — one redirect per internal link, which is what PSI reports
+// as "Avoid multiple page redirects" (~765ms) and what burns crawl budget on
+// every crawl. Rewriting at prerender fixes the HTML crawlers and first paint
+// actually read; after hydration React Router navigates client-side and issues
+// no request at all, so nothing downstream changes.
+function canonicalizeLinks(html) {
+  return html.replace(/href="(\/[^"]*)"/g, (m, href) => {
+    if (href === '/' || href.endsWith('/')) return m;
+    if (href.includes('#') || href.includes('?')) return m;   // anchors/queries untouched
+    const last = href.split('/').pop();
+    if (last.includes('.')) return m;                          // a file, not a page
+    return `href="${href}/"`;
+  });
+}
+
   const ok = [], failed = [], thin = [];
   let idx = 0, done = 0;
 
@@ -392,7 +410,7 @@ async function main() {
         else {
           const outDir = route === '/' ? DIST : path.join(DIST, route);
           await fs.mkdir(outDir, { recursive: true });
-          await fs.writeFile(path.join(outDir, 'index.html'), html);
+          await fs.writeFile(path.join(outDir, 'index.html'), canonicalizeLinks(html));
           ok.push({ route, bytes: Buffer.byteLength(html), words });
         }
       } catch (e) {
