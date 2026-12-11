@@ -18,6 +18,7 @@ marked.setOptions({
 // web-dev agency. noindex (follow) removes them from search, keeps link equity, and
 // lifts site-wide CTR + topical focus. Kept delhivery-vs-blue-dart-d2c (ecommerce angle).
 const BLOG_NOINDEX = new Set([
+  'sujeet', // dummy post requested by Sujeet on 12 Dec 2026; keep out of search
   'blue-dart-meaning-2026',
   'bluedart-brands-500-g-surface-2026',
   'delhivery-vs-bluedart-2026',
