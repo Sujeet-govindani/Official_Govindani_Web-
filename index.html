@@ -208,8 +208,15 @@
       // is injected by the deferred loader below, not here. The fbq() queue captures
       // init + PageView + Lead immediately and flushes once fbevents.js loads.
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window,document,'script');
-      fbq('init','1351631835898180'); fbq('track','PageView');
+      // Two pixels, ONE track call. fbq('track',...) with no pixel id fans out to every
+      // initialised pixel, so this is one PageView each — a second track() line would
+      // double-count the first pixel. Same for the Lead in metaTracking.ts: it reaches
+      // both, once. 1351631835898180 is the original (NGO ads, and the only pixel the
+      // server-side /capi/event relay sends to); 3424053951198206 is the second account.
+      fbq('init','1351631835898180'); fbq('init','3424053951198206'); fbq('track','PageView');
     </script>
+    <noscript><img height="1" width="1" style="display:none" alt=""
+      src="https://www.facebook.com/tr?id=3424053951198206&amp;ev=PageView&amp;noscript=1" /></noscript>
 
     <!-- Deferred third-party loader. gtag.js and fbevents.js are the dominant
          render-blocking third-party JS; they load on the FIRST user interaction
