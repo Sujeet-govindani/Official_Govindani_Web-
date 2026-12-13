@@ -353,7 +353,7 @@ const NgoPortfolio = () => {
     /* The three flagship recent builds lead the list: custom-coded, and the
        work a visitor to this page should see first. The rest follow. */
     { title: "Mahipatsinh Foundation", category: "ngo", url: "https://mahipatsinhfoundation.org/", image: "https://gi-img-cdn.sujeet.workers.dev/Images/sites/mahipatsinh.webp?v=1440" },
-    { title: "Gau Seva Dham", category: "ngo", url: "https://gausevadham.org/", image: "https://gi-img-cdn.sujeet.workers.dev/Images/sites/gausevadham.webp?v=1440" },
+    { title: "Gau Seva Dham", category: "ngo", url: "https://gausevadham.org/", image: "https://gi-img-cdn.sujeet.workers.dev/Images/sites/gausevadham.webp?v=1213" },
     { title: "Jivika Foundation", category: "ngo", url: "https://jivika.org/", image: "https://gi-img-cdn.sujeet.workers.dev/Images/sites/jivika.webp?v=1440" },
     { title: "Popatbhai Charitable Trust", category: "ngo", url: "https://popatbhaicharitablefoundation.org/", image: "https://gi-img-cdn.sujeet.workers.dev/Images/sites/popatbhai.webp?v=1440" },
     { title: "Harsh Chhikkara Jan Seva Trust", category: "ngo", url: "https://harshchhikara.com/", image: "https://gi-img-cdn.sujeet.workers.dev/Images/sites/harsh.webp?v=1440" },

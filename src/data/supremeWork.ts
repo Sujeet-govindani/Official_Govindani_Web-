@@ -118,4 +118,10 @@ const SITES: Omit<SupremeSite, 'image'>[] = [
   },
 ];
 
-export const supremeWork: SupremeSite[] = SITES.map((s) => ({ ...s, image: `${IMG}/${s.id}.webp?v=1440` }));
+// The CDN serves these immutable for a year, so a capture can only be replaced
+// by changing its URL. 1440 is the default token; a site that has been re-shot
+// since gets its own entry here rather than bumping the shared one, which would
+// make every visitor re-download captures that never changed.
+const V: Record<string, string> = { gausevadham: '1213' };
+
+export const supremeWork: SupremeSite[] = SITES.map((s) => ({ ...s, image: `${IMG}/${s.id}.webp?v=${V[s.id] ?? '1440'}` }));

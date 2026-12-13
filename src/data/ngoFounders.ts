@@ -63,7 +63,7 @@ export const ngoFounders: NgoFounder[] = [
     claim: 'A spiritual preacher whose katha fills grounds — and whose audience funds a hospital for rescued animals.',
     portrait: `${IMG}/devichitra.webp`,
     feed: `${IG}/chitralekha.webp`,
-    site: 'https://gi-img-cdn.sujeet.workers.dev/Images/sites/gausevadham.webp?v=1440',
+    site: 'https://gi-img-cdn.sujeet.workers.dev/Images/sites/gausevadham.webp?v=1213',
     lead: "A free hospital for the animals nobody else will treat.",
     heroStats: [{ v: '80,000+', k: 'Animals treated' }, { v: '400-500', k: 'In care daily' }, { v: '13+', k: 'Years of seva' }],
     built: ['Donation infrastructure', '80G receipts', 'Campaign microsite'],

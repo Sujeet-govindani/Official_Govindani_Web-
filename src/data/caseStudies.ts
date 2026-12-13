@@ -108,7 +108,7 @@ export const caseStudies: CaseStudy[] = [
       "Better service discoverability",
       "More authoritative positioning",
     ],
-    image: "https://gi-img-cdn.sujeet.workers.dev/Images/work/gausevadham.webp?v=1440",
+    image: "https://gi-img-cdn.sujeet.workers.dev/Images/work/gausevadham.webp?v=1213",
   },
   {
     id: "popatbhai-foundation",

@@ -125,7 +125,7 @@ const NGOCarousel = () => {
     },
     {
       id: 4, name: "Gau Seva Dham", category: "Animal Welfare",
-      image: "https://gi-img-cdn.sujeet.workers.dev/Images/Gauseva.webp",
+      image: "https://gi-img-cdn.sujeet.workers.dev/Images/Gauseva.webp?v=1213",
       description: "Gau Seva Dham by World Sankirtan Tour Trust is a sanctuary of love and care, dedicated to the protection and welfare of stray animals, especially cows. Founded by Pujya Devi Chitralekha Ji on 26th May 2013, this noble initiative operates under the aegis of World Sankirtan Tour Trust and is spread over 5 acres in Hodal, Haryana.",
       highlights: [
         { icon: Users, text: "Rescuing and caring for 18,000+ stray animals yearly" },

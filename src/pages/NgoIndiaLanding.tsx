@@ -116,7 +116,7 @@ function Marquee({ items, onViewAll, label }: { items: Work[]; onViewAll: () => 
 // The four we lead with. Ordered by Instagram reach, because the follower
 // count is the proof a trustee recognises before they read a word.
 const FLAGSHIPS = [
-  { n: 'Gau Seva Dham',          who: 'Devi Chitralekha',  f: '6.7M', u: 'https://gausevadham.org/',                      i: `${R2}/PortfolioProjects/PortFolioWebsites/Ngo-Projects/Ngo-Gau-Seva-Dham.webp`,                    p: `${R2}/devichitra.webp` },
+  { n: 'Gau Seva Dham',          who: 'Devi Chitralekha',  f: '6.7M', u: 'https://gausevadham.org/',                      i: `${R2}/PortfolioProjects/PortFolioWebsites/Ngo-Projects/Ngo-Gau-Seva-Dham.webp?v=1213`,                    p: `${R2}/devichitra.webp` },
   { n: 'Popatbhai Foundation',   who: 'Popatbhai Trust',   f: '1.9M', u: 'https://popatbhaicharitablefoundation.org/',     i: `${R2}/PortfolioProjects/PortFolioWebsites/Ngo-Projects/Ngo-Popatbhai-Charitable-Trust.webp`,      p: `${R2}/Popat.webp` },
   { n: 'Mahipatsinh Foundation', who: 'Mahipatsinh Chauhan', f: '1.3M', u: 'https://mahipatsinhfoundation.org/',          i: `${R2}/PortfolioSites/mahipatsinh.jpg`,                                                            p: `${R2}/founder-open.webp` },
   { n: 'Harsh Chhikara Trust',   who: 'Harsh Chhikara',    f: '1.2M', u: 'https://harshchhikara.com/',                    i: `${R2}/PortfolioProjects/PortFolioWebsites/Ngo-Projects/Ngo-Harsh-Chhikkara-Jan-Seva-Trust.webp`,  p: `${R2}/harshi.webp` },
