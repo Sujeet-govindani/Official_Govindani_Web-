@@ -215,8 +215,6 @@
       // server-side /capi/event relay sends to); 3424053951198206 is the second account.
       fbq('init','1351631835898180'); fbq('init','3424053951198206'); fbq('track','PageView');
     </script>
-    <noscript><img height="1" width="1" style="display:none" alt=""
-      src="https://www.facebook.com/tr?id=3424053951198206&amp;ev=PageView&amp;noscript=1" /></noscript>
 
     <!-- Deferred third-party loader. gtag.js and fbevents.js are the dominant
          render-blocking third-party JS; they load on the FIRST user interaction
@@ -258,6 +256,12 @@
   </head>
 
   <body>
+    <!-- Meta Pixel noscript fallback for 3424053951198206. It lives in <body>, not
+         beside the pixel in <head>: a <noscript> in the head may legally contain only
+         <link>, <style> and <meta>, and an <img> there fails the build outright
+         (parse5 disallowed-content-in-noscript-in-head). -->
+    <noscript><img height="1" width="1" style="display:none" alt=""
+      src="https://www.facebook.com/tr?id=3424053951198206&amp;ev=PageView&amp;noscript=1" /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
