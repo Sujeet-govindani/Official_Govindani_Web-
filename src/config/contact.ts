@@ -17,6 +17,16 @@ export const PHONE_TEL = "+919201958274";
 export const PHONE_DISPLAY = "+91 92019 58274";
 
 /**
+ * SECOND voice line (+91 92019 58271). The contact page offers two numbers to
+ * call; until Dec 2026 it printed 58274 twice, so the second was dead weight
+ * (and gave React a duplicate key, since the card maps phones by value).
+ * Order matters: 58274 stays FIRST because it is also WHATSAPP_NUMBER, and the
+ * copy beside it says "the first number is also on WhatsApp".
+ */
+export const PHONE_TEL_2 = "+919201958271";
+export const PHONE_DISPLAY_2 = "+91 92019 58271";
+
+/**
  * WhatsApp BOT line (+91 92019 58278) — the number wired to our automated
  * assistant/guided flow on the Cloudflare Worker. Click-to-chat buttons point
  * HERE (not the human sales line) so a tap opens a conversation the bot greets,
