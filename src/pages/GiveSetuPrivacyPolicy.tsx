@@ -160,7 +160,7 @@ const GiveSetuPrivacyPolicy = () => {
         <br />
         <strong>Email:</strong> support@govindaniit.org
         <br />
-        <strong>Phone:</strong> +91 92019 58274
+        <strong>Phone:</strong> +91 92019 58271, +91 92019 58274
         <br />
         <strong>Post:</strong> Govindani Infotech Private Limited, Row House 8/B, Sunita Niwas, 1st floor, Anant Jyoti Society, Sahakar Nagar No. 1, Parvati, Pune 411009, India
       </p>

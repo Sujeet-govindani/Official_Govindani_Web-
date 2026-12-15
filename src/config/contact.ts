@@ -27,6 +27,20 @@ export const PHONE_TEL_2 = "+919201958271";
 export const PHONE_DISPLAY_2 = "+91 92019 58271";
 
 /**
+ * Both human voice lines, in the order they must be SHOWN. Sujeet, 15 Dec 2026:
+ * every public contact point lists BOTH numbers, with 58271 on top.
+ *
+ * Careful: 58274 — not "whichever is first" — is the line that is also on
+ * WhatsApp (WHATSAPP_NUMBER above). Copy that points at the WhatsApp line must
+ * name the number; never write "the first number is also on WhatsApp", which
+ * silently became false the moment the order changed.
+ */
+export const PHONE_LINES = [
+  { tel: PHONE_TEL_2, display: PHONE_DISPLAY_2 },
+  { tel: PHONE_TEL, display: PHONE_DISPLAY },
+] as const;
+
+/**
  * WhatsApp BOT line (+91 92019 58278) — the number wired to our automated
  * assistant/guided flow on the Cloudflare Worker. Click-to-chat buttons point
  * HERE (not the human sales line) so a tap opens a conversation the bot greets,
