@@ -104,7 +104,7 @@ export default function CareerSmmLanding() {
         )}`,
       );
     } catch {
-      setErr('Network error. Please try again, or WhatsApp us on +91 92019 58278.');
+      setErr('Network error. Please try again, or message us on WhatsApp.');
       setBusy(false);
     }
   };

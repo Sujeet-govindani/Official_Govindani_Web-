@@ -919,7 +919,7 @@ export default function NgoOsPricing() {
           <div className="ctas" style={{ justifyContent: 'center' }}>
             <a className="btn btn-primary" href="/contact-us/">Book a demo</a>
             <a className="btn btn-ghost" href="https://wa.me/919201958278">
-              Talk to us on WhatsApp — +91 92019 58278
+              Talk to us on WhatsApp
             </a>
           </div>
         </div>
