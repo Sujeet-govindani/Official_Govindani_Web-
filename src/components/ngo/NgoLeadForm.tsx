@@ -204,7 +204,7 @@ export default function NgoLeadForm({ open, onClose }: { open: boolean; onClose:
       if (created) trackLead(meta.meta_event_id);   // fires only after the lead really went through
       setDone(true);
     } catch {
-      setErr('Could not send just now. Please WhatsApp us on +91 92019 58274.');
+      setErr('Could not send just now. Please message us on WhatsApp.');
     } finally {
       setBusy(false);
     }

@@ -10,35 +10,30 @@
 /** WhatsApp business line, international format, no '+' or spaces. */
 export const WHATSAPP_NUMBER = "919201958274";
 
-/** Voice line, in the format tel: expects. */
-export const PHONE_TEL = "+919201958274";
-
-/** Voice line, formatted for display. */
-export const PHONE_DISPLAY = "+91 92019 58274";
-
 /**
- * SECOND voice line (+91 92019 58271). The contact page offers two numbers to
- * call; until Dec 2026 it printed 58274 twice, so the second was dead weight
- * (and gave React a duplicate key, since the card maps phones by value).
- * Order matters: 58274 stays FIRST because it is also WHATSAPP_NUMBER, and the
- * copy beside it says "the first number is also on WhatsApp".
- */
-export const PHONE_TEL_2 = "+919201958271";
-export const PHONE_DISPLAY_2 = "+91 92019 58271";
-
-/**
- * Both human voice lines, in the order they must be SHOWN. Sujeet, 15 Dec 2026:
- * every public contact point lists BOTH numbers, with 58271 on top.
+ * THE published phone number. From 25 Dec 2026 exactly one number appears on
+ * every Govindani property — the IVR line +91 90910 20020, which fans out to
+ * whoever is free. Sujeet: "only this particular number will be visible
+ * everywhere, in every advertisement, in every possible manner."
  *
- * Careful: 58274 — not "whichever is first" — is the line that is also on
- * WhatsApp (WHATSAPP_NUMBER above). Copy that points at the WhatsApp line must
- * name the number; never write "the first number is also on WhatsApp", which
- * silently became false the moment the order changed.
+ * It replaced 58274, 58271 and 58273, which are now legacy and must not be
+ * printed as contact numbers. Do NOT point WhatsApp at it: an IVR line cannot
+ * receive WhatsApp, so WHATSAPP_NUMBER above and WHATSAPP_BOT_NUMBER below
+ * deliberately stay on their own lines.
  */
-export const PHONE_LINES = [
-  { tel: PHONE_TEL_2, display: PHONE_DISPLAY_2 },
-  { tel: PHONE_TEL, display: PHONE_DISPLAY },
-] as const;
+export const PHONE_TEL = "+919091020020";
+export const PHONE_DISPLAY = "+91 90910 20020";
+
+/**
+ * Kept as aliases so nothing breaks: the site used to offer a second number to
+ * call. There is only one now, so both entries resolve to it. New code should
+ * use PHONE_TEL / PHONE_DISPLAY and ignore these.
+ */
+export const PHONE_TEL_2 = PHONE_TEL;
+export const PHONE_DISPLAY_2 = PHONE_DISPLAY;
+
+/** The published line. A single entry on purpose — see PHONE_TEL above. */
+export const PHONE_LINES = [{ tel: PHONE_TEL, display: PHONE_DISPLAY }] as const;
 
 /**
  * WhatsApp BOT line (+91 92019 58278) — the number wired to our automated

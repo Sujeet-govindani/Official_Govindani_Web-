@@ -476,7 +476,7 @@ export default function UsaLanding() {
         <p className="gusa-usline">&#127482;&#127480; Govindani Infotech LLC &middot; 30 N Gould St, Ste N, Sheridan, WY 82801 &middot; serving all 50 states</p>
         <button type="button" className="gusa-btn" onClick={openForm} style={{ marginTop: '18px' }}>Get your free quote &rarr;</button>
         <p className="gusa-book-fallback">Prefer to talk first? WhatsApp us at{' '}
-          <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">+91 92019 58273</a>.</p>
+          <a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</p>
       </section>
 
       {/* footer — one clean footer, both addresses */}
@@ -496,7 +496,7 @@ export default function UsaLanding() {
           </div>
           <div className="gusa-foot-addr" data-nosnippet>
             <h5>Talk to us</h5>
-            <p><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">WhatsApp: +91 92019 58273</a><br />
+            <p><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">WhatsApp us</a><br />
             <button type="button" className="gusa-foot-link" onClick={openForm}>Get a free quote</button></p>
           </div>
         </div>

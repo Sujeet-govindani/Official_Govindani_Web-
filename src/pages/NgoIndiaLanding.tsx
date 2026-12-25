@@ -359,7 +359,7 @@ export default function UsaLanding() {
           </div>
           <div className="gusa-foot-addr" data-nosnippet>
             <h5>Talk to us</h5>
-            <p><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">WhatsApp: +91 92019 58273</a><br />
+            <p><a href={`https://wa.me/${WA}`} target="_blank" rel="noopener noreferrer">WhatsApp us</a><br />
             <button type="button" className="gusa-foot-link" onClick={goToForm}>Talk to us</button></p>
           </div>
         </div>

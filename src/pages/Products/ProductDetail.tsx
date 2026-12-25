@@ -70,7 +70,7 @@ export default function ProductDetail({ slug }) {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', marginBottom: '3rem' }}>
           <Btn href={p.liveUrl} accent={a} primary>Visit {p.domain} →</Btn>
-          <Btn href="tel:+919201958273" accent={a}>Call +91 92019 58273</Btn>
+          <Btn href="tel:+919091020020" accent={a}>Call +91 90910 20020</Btn>
         </div>
 
         <StatRow stats={p.stats} accent={a} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, FormEvent, useRef, useEffect } from "react";
-import { PHONE_TEL, PHONE_DISPLAY, PHONE_TEL_2, PHONE_DISPLAY_2, PHONE_LINES } from "@/config/contact";
+import { PHONE_TEL, PHONE_DISPLAY, PHONE_LINES } from "@/config/contact";
 
 interface FormData {
   name: string;
@@ -570,10 +570,10 @@ const ContactUsPage = () => {
             <div className="contact-guide-item">
               <h3>Prefer to talk</h3>
               <p>
-                Call <a href={`tel:${PHONE_TEL_2}`}>{PHONE_DISPLAY_2}</a> or{' '}
-                <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> during working hours,
-                Monday to Friday, 11:00am to 7:30pm IST. {PHONE_DISPLAY} is also on
-                WhatsApp if messaging suits you better than a call.
+                Call <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a> during working
+                hours, Monday to Friday, 11:00am to 7:30pm IST. One line reaches whoever
+                is free. If messaging suits you better than a call, use the WhatsApp
+                button instead.
               </p>
             </div>
 

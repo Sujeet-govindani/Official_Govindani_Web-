@@ -353,7 +353,7 @@ export default function ProLeadForm({
       if (created) trackLead(meta.meta_event_id);
       setDone(true);
     } catch {
-      setErr('Could not send just now. Please WhatsApp us at +91 92019 58273.');
+      setErr('Could not send just now. Please message us on WhatsApp.');
     } finally {
       setBusy(false);
     }
