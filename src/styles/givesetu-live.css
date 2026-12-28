@@ -1,0 +1,64 @@
+/* "GiveSetu is live": hero slide, homepage band and menu item. Namespaced .gsl */
+@keyframes gsl-ping { 0% { box-shadow: 0 0 0 0 rgba(255,154,61,.65) } 70%, 100% { box-shadow: 0 0 0 9px rgba(255,154,61,0) } }
+@keyframes gsl-sheen { 0%, 62% { transform: translateX(-130%) skewX(-18deg) } 82%, 100% { transform: translateX(330%) skewX(-18deg) } }
+@keyframes gsl-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+
+.gsl-nav, .gsl-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; white-space: nowrap;
+  background: linear-gradient(100deg, #4a1fd6, #7a3cf5 55%, #a24bf2); font-family: 'Inter', sans-serif; border-radius: 999px }
+.gsl-nav::after, .gsl-btn::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); animation: gsl-sheen 4.2s ease-in-out infinite; pointer-events: none }
+.gsl-nav { gap: 8px; padding: .46rem .95rem; font-size: .84rem; font-weight: 700; box-shadow: 0 6px 20px -6px rgba(122,60,245,.85); transition: transform .2s }
+.gsl-nav:hover, .gsl-btn:hover { transform: translateY(-1px); color: #fff }
+.gsl-nav:focus-visible, .gsl-btn:focus-visible, .gsl-sound:focus-visible, .gsl-link:focus-visible { outline: 2px solid #ff9a3d; outline-offset: 3px }
+.gsl-nav i, .gsl-live i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ff9a3d; animation: gsl-ping 1.8s ease-out infinite }
+.gsl-nav.is-compact { gap: 6px; padding: .4rem .62rem; font-size: .72rem }
+.gsl-nav.is-block { width: 100%; height: 52px; flex: none; font-size: .98rem; border-radius: 12px }
+
+.gsl-live { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 600 .8rem/1 'Inter', sans-serif; color: #ffb877 }
+.gsl-copy h1, .gsl-copy h2 { font-family: 'Libre Baskerville', serif; font-weight: 700; color: #fff; line-height: 1.06; letter-spacing: -.02em; margin: 16px 0 0; text-wrap: balance }
+.gsl-copy h1 { font-size: clamp(2.3rem, 4.5vw, 4.1rem) }
+.gsl-copy h2 { font-size: clamp(2.1rem, 4vw, 3.5rem) }
+.gsl-copy em { font-style: normal; color: #ff9a3d }
+.gsl-lede { margin: 18px 0 0; max-width: 46ch; font: 400 1.02rem/1.6 'Inter', sans-serif; color: rgba(255,255,255,.82) }
+.gsl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px }
+.gsl-row span { font: 500 .9rem/1.3 'Inter', sans-serif; color: rgba(255,255,255,.75) }
+.gsl-btn { gap: 9px; padding: .92rem 1.6rem; font-weight: 700; font-size: .98rem; box-shadow: 0 16px 36px -14px rgba(122,60,245,.95); transition: transform .2s }
+.gsl-link { font: 600 .95rem/1 'Inter', sans-serif; color: #fff; text-underline-offset: 5px; text-decoration: underline; text-decoration-color: rgba(255,154,61,.8) }
+
+/* hero slide */
+.hc .gsl-hero { width: 100%; min-height: var(--hero-h); display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(26px, 3.4vw, 56px); align-items: center;
+  padding: 120px clamp(64px, 5.6vw, 96px) 48px;
+  background: radial-gradient(60% 70% at 76% 44%, rgba(104,46,232,.55), transparent 70%), radial-gradient(45% 55% at 8% 96%, rgba(255,122,41,.18), transparent 70%), #08040f }
+.hc .gsl-hero .gsl-copy { animation: gsl-up .6s ease-out both }
+.hc .gsl-hero h1 { margin-top: 16px } .hc .gsl-hero .gsl-lede { margin-top: 18px } .hc .gsl-hero .gsl-row { margin-top: 26px }
+.hc .gsl-hero .gsl-btn { padding: .92rem 1.6rem }
+.gsl-film { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #08040f; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 90px -34px rgba(122,60,245,.9) }
+.gsl-film img, .gsl-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.gsl-film video { opacity: 0; transition: opacity .5s } .gsl-film video.on { opacity: 1 }
+.hc .gsl-sound, .gsl-sound { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(8,4,15,.72); color: #fff; font: 600 .84rem/1 'Inter', sans-serif; cursor: pointer }
+
+/* homepage band */
+.gsl-band { background: radial-gradient(55% 80% at 20% 45%, rgba(104,46,232,.5), transparent 72%), #0b0618; padding: clamp(56px, 7vw, 104px) clamp(20px, 5vw, 64px) }
+.gsl-in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center }
+.gsl-photo { display: block; border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 40px 90px -40px rgba(122,60,245,.95) }
+.gsl-photo img { display: block; width: 100%; height: 100%; aspect-ratio: 5 / 4; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1) }
+.gsl-photo:hover img { transform: scale(1.04) }
+.gsl-band ul { list-style: none; margin: 22px 0 0; padding: 0 }
+.gsl-band li { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.13); font: 400 .98rem/1.5 'Inter', sans-serif; color: rgba(255,255,255,.78) }
+.gsl-band li b { color: #fff; font-weight: 700 }
+
+@media (max-width: 1023px) {
+  .hc .gsl-hero { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 30px; padding: 120px 56px 48px }
+  .gsl-in { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 767px) {
+  .hc .gsl-hero { padding: 104px 18px 84px; gap: 24px }
+  .gsl-hero .gsl-film { order: -1; border-radius: 14px }
+  .gsl-lede { font-size: .97rem }
+  /* centred, and held clear of the slider arrows that sit at mid-screen */
+  .gsl-hero .gsl-copy { text-align: center }
+  .hc .gsl-hero .gsl-lede { padding: 0 20px; max-width: none }
+  .gsl-hero .gsl-row { justify-content: center }
+  .gsl-row .gsl-btn { width: 100% }
+  .hc .gsl-sound, .gsl-sound { right: 10px; top: 10px; bottom: auto; padding: 0 13px; font-size: .78rem }
+}
+@media (prefers-reduced-motion: reduce) { .gsl-nav::after, .gsl-btn::after, .gsl-nav i, .gsl-live i, .hc .gsl-hero .gsl-copy { animation: none } }

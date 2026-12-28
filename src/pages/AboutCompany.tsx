@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import TeamGallery, { TeamGroupPhoto } from '@/components/team/TeamGallery';
 import { Link } from 'react-router-dom';
 import TrainTimeline from '@/components/TrainTimeline';
 import '@/styles/train.css';
@@ -574,6 +575,8 @@ function TeamPhotoGrid() {
           background: 'linear-gradient(to right, transparent, #D4AF37, transparent)', zIndex: 2,
         }} />
 
+        <TeamGroupPhoto />
+
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, height: 100,
           background: 'linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 100%)',
@@ -584,6 +587,8 @@ function TeamPhotoGrid() {
           </span>
         </div>
       </div>
+
+      <TeamGallery />
 
       <div className="tm-grid-wrap">
         <div className="tm-grid">

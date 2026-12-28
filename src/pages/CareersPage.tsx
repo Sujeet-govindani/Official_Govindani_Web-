@@ -1,5 +1,6 @@
 "use client";
 
+import TeamGallery from "@/components/team/TeamGallery";
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
@@ -402,6 +403,7 @@ const Career = () => {
               At Govindani Infotech Pvt. Ltd., we believe in fostering a culture of innovation, creativity, and excellence. Our team is our greatest asset, and we are always on the lookout for passionate individuals eager to make a difference.
             </p>
           </motion.div>
+          <TeamGallery />
           <div className="space-y-6 sm:space-y-8">
             {belongData.map((item, index) => (
               <div key={index} className="flex flex-col md:grid md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">

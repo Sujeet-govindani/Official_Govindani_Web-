@@ -9,6 +9,7 @@ import HeroSection from "@/components/HomePage/HeroSection";
 // and hydrate as separate chunks after the hero, instead of bloating one 383 KB
 // bundle that the phone must parse before anything becomes interactive.
 const SupremeWork = lazy(() => import("@/components/HomePage/SupremeWork"));
+const GiveSetuLive = lazy(() => import("@/components/HomePage/GiveSetuLive"));
 const CredibilityBanners = lazy(() => import("@/components/HomePage/CredibilityBanners"));
 const VideoSection = lazy(() => import("@/components/HomePage/Section2Video"));
 const ServicesSection = lazy(() => import("@/components/HomePage/ServicesSection"));
@@ -38,6 +39,7 @@ const Index = () => {
             `auto` keyword still lets the browser store the exact size after first paint. */}
         <Suspense fallback={null}>
           <div className="cv-defer" style={{ containIntrinsicSize: 'auto 980px' }}><SupremeWork /></div>
+          <div className="cv-defer" style={{ containIntrinsicSize: 'auto 760px' }}><GiveSetuLive /></div>
           <div className="cv-defer" style={{ containIntrinsicSize: 'auto 560px' }}><CredibilityBanners /></div>
           <div className="cv-defer" style={{ containIntrinsicSize: 'auto 640px' }}><VideoSection /></div>
           <div className="cv-defer" style={{ containIntrinsicSize: 'auto 2840px' }}><ServicesSection /></div>

@@ -1,3 +1,4 @@
+import { GiveSetuNavLink } from './GiveSetuLive';
 import React, { useEffect, useRef, useState } from 'react';
 import { useHeaderSkin } from '@/hooks/useHeaderTint';
 import LangToggle from '../../i18n/LangToggle';
@@ -85,6 +86,7 @@ const resourcesData = [
   { title: 'Case Study', icon: '📋', link: '/pages/case-study', description: 'Real results from real clients.' },
   { title: 'Tutorials', icon: '🎓', link: '/tutorials/ngo-videos', description: 'Step-by-step guides & how-tos.' },
   { title: 'Careers', icon: '💼', link: '/careers', description: 'Join our team and make a difference.' },
+  { title: 'WhatsApp', icon: '💬', link: '/whatsapp/business-api', description: 'Business API, automation and chatbots.' },
 ];
 
 const portfolioData = [
@@ -587,11 +589,10 @@ const Header: React.FC = () => {
   const LOGO_H = PILL_H - 12;
   const LOGO_W = Math.round(LOGO_H * 400 / 202);
   const dropdownTop = screen === 'tablet' ? '106px' : '116px';
-  // The solo "Give Setu" item is gone (24 Nov 2026, Sujeet): GiveSetu now sits
-  // under Products with the rest of the group's software, so a top-level tab of
-  // its own was the same destination advertised twice. /pricing/ngo-os itself is
-  // untouched and still reachable from the pricing lists, the "More" sheet on
-  // mobile and the sitemap — this removed the menu entry, not the page.
+  // GiveSetu has its own highlighted item again, in the place WhatsApp held
+  // (29 Dec 2026, Sujeet: the site should shout that GiveSetu is live). It goes
+  // straight to givesetu.com. WhatsApp moved under Resources on wide screens and
+  // keeps its own row in the phone menu, so none of its pages lost their way in.
   // Landing pages carry no nav: they are bought traffic with one job, and every
   // menu item is a way to leave before the form is filled.
   const bare = ['/ngoindia'].includes((location.pathname.replace(/\/+$/, '') || '/').toLowerCase());
@@ -601,7 +602,7 @@ const Header: React.FC = () => {
   // is what we built for ourselves and now sell. It is also the only place on
   // this site that links to the sibling ventures at all — govindanigroup.com
   // links out to all seven and until now not one linked back.
-  const navItems = bare ? [] : ['Home', 'About Us', 'Services', 'Products', 'Portfolio', 'Whatsapp', 'Resources', 'Blog'];
+  const navItems = bare ? [] : ['Home', 'About Us', 'Services', 'Products', 'Portfolio', 'GiveSetu', 'Resources', 'Blog'];
   const dropdownItems = ['About Us', 'Services', 'Products', 'Portfolio', 'Whatsapp', 'Resources'];
 
   return (
@@ -644,7 +645,7 @@ const Header: React.FC = () => {
 
           {/* ─── DESKTOP / TABLET NAV ─── */}
           {screen !== 'mobile' && (
-            <div style={{ display: 'flex', justifyContent: 'center', gap: screen === 'tablet' ? '0.32rem' : '1.3rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: screen === 'tablet' ? '0' : 'clamp(0.1rem, 0.55vw, 0.75rem)' }}>
               {navItems.map(item => (
                 <div key={item} className="nav-item" ref={item === 'Resources' ? resourcesNavRef : undefined} style={{ position: 'relative' }}
                   onMouseEnter={() => {
@@ -656,7 +657,7 @@ const Header: React.FC = () => {
                     }
                   }}
                   onMouseLeave={() => { }}>
-                  {dropdownItems.includes(item) ? (
+                  {item === 'GiveSetu' ? <GiveSetuNavLink compact={screen === 'tablet'} /> : dropdownItems.includes(item) ? (
                     <span
                       onClick={() => {
                         // Tap/click opens this item's mega-menu inline on the
@@ -953,6 +954,8 @@ const Header: React.FC = () => {
             onClick={() => { navigate('/'); setMenuOpen(false); }}
             style={{ color: skin.ink, padding: '0 1rem', height: '52px', fontSize: '0.95rem', borderRadius: '12px', background: skin.wash, border: skin.border, cursor: 'pointer', display: 'flex', alignItems: 'center', touchAction: 'manipulation' }}
           >Home</div>
+
+          <GiveSetuNavLink block onClick={() => setMenuOpen(false)} />
 
           {/* ── About Us ── */}
           <div>

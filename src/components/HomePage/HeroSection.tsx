@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { GiveSetuHero } from './GiveSetuLive';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useScrolledPastHero } from "../../hooks/useScrolledPastHero";
 import { Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -60,8 +61,9 @@ const SLIDES = [
     { titleLine1: 'Lifting Lives with', titleLine2: 'Dignity and Care.', quote: "Compassion isn't a gesture it's a lasting embrace.", founderName: 'POPATBHAI', founderTitle: 'Popatbhai Charitable Foundation', imageUrl: 'https://gi-img-cdn.sujeet.workers.dev/Images/PBmain.webp', gifUrl: 'https://gi-img-cdn.sujeet.workers.dev/Images/GIF1.webp', boxDescription: "Created Popatbhai Charitable Foundation website reflecting dedication to uplifting underprivileged communities.", buttons: [{ text: 'Impact', link: '/impact/popatbhai' }, { text: 'Contribute', link: '/contribute/popatbhai' }, { text: 'Join', link: '/join/popatbhai' }], socialCounts: { instagram: '1.8M+ Followers', youtube: '2.41M', facebook: '1.9M+' }, backgroundImage: 'https://gi-img-cdn.sujeet.workers.dev/Images/PBimg.webp' },
 ];
 
-const TOTAL_SLIDES = 3;
-const SLIDE_ORDER = [7, 0, 9];
+const TOTAL_SLIDES = 4;
+// 16 = "GiveSetu is live" (29 Dec 2026, Sujeet: the site should shout it), so it opens.
+const SLIDE_ORDER = [16, 7, 0, 9];
 const SLIDE_TO_FOUNDER = { 10: 0, 11: 1, 12: 2, 13: 3, 14: 4 };
 
 const SERVICES = [
@@ -1224,12 +1226,14 @@ const HeroCarousel = () => {
        one interval for all of them, is what lets the dwell differ. */
     const SLIDE_MS = 8000;
     const WORK_SLIDE_MS = 21000;
+    const FILM_SLIDE_MS = 20000;
     const NGO_SLIDE_MS = 16500;   // five founders at 3s, plus a beat
 
     useEffect(() => {
         if (!autoPlay || !visible) return;
         const dwell = (origSlide === 8 || origSlide === 9) ? WORK_SLIDE_MS
                     : origSlide === 0 ? NGO_SLIDE_MS
+                    : origSlide === 16 ? FILM_SLIDE_MS
                     : SLIDE_MS;
         const t = setTimeout(() => setSlide(p => (p + 1) % TOTAL_SLIDES), dwell);
         return () => clearTimeout(t);
@@ -2907,6 +2911,8 @@ const HeroCarousel = () => {
                             );
                         })()}
 
+                        {/* asking for the sound holds the slide, so the film is not cut off */}
+                        {origSlide === 16 && <GiveSetuHero onSound={(on) => setAutoPlay(!on)} />}
                         {origSlide === 0 && renderNGOSlide()}
                         {origSlide === 1 && renderEcomSlide()}
                         {origSlide === 2 && renderInfraSlide()}
